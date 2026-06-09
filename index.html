@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseFit AI - Premium AI-Powered Fitness & Nutrition Coach</title>
+  <meta name="description" content="Lose weight, build muscle, and stay healthy with personalized AI-generated workout routines and nutrition guidance on PulseFit AI.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- Main App Header -->
+    <header class="app-header app-header-marketing">
+      <div class="logo-container" id="header-logo">
+        <div class="logo-icon">P</div>
+        <span class="logo-text">PulseFit <span class="gradient-text">AI</span></span>
+      </div>
+      
+      <!-- Marketing Page Nav Links -->
+      <nav class="nav-links" id="marketing-nav">
+        <a class="nav-link active" data-target="landing">Home</a>
+        <a class="nav-link" data-target="pricing">Pricing</a>
+      </nav>
+      
+      <!-- Marketing Navigation Actions -->
+      <div class="header-actions" id="header-actions-marketing">
+        <button class="btn btn-secondary" id="btn-login">Log In</button>
+        <button class="btn btn-primary" id="btn-get-started">Start Free Trial</button>
+      </div>
+
+      <!-- Logged-in App Actions -->
+      <div class="header-actions" id="header-actions-app" style="display: none;">
+        <span style="font-size: 0.9rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px;">
+          <span class="coach-status-dot"></span> Online
+        </span>
+        <button class="btn btn-primary btn-cyan" style="padding: 8px 16px; font-size: 0.85rem;" data-target="chat">Coach Chat</button>
+      </div>
+    </header>
+
+    <!-- App Container -->
+    <div class="app-container">
+      
+      <!-- Desktop Sidebar Navigation (Hidden in Landing, Visible in App Mode) -->
+      <aside class="app-sidebar" id="app-sidebar" style="display: none;">
+        <div class="sidebar-menu">
+          <a class="sidebar-item active" data-target="dashboard">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="sidebar-item" data-target="planner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Workout Planner</span>
+          </a>
+          <a class="sidebar-item" data-target="nutrition">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <span>Nutrition Tracker</span>
+          </a>
+          <a class="sidebar-item" data-target="analytics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span>Analytics</span>
+          </a>
+          <a class="sidebar-item" data-target="chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Coach Chat</span>
+          </a>
+          <a class="sidebar-item" data-target="pricing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M12 12h5.5M12 12H6.5"/></svg>
+            <span>Sub Upgrade</span>
+          </a>
+          <a class="sidebar-item" data-target="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>User Profile</span>
+          </a>
+        </div>
+
+        <div class="sidebar-profile" data-target="profile">
+          <img class="profile-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="Avatar"/>
+          <div class="profile-info">
+            <h4>Alex Rivera</h4>
+            <p>Member Level: Pro</p>
+          </div>
+          <button style="margin-left: auto; background: none; border: none; color: var(--text-muted); cursor: pointer;" id="sidebar-logout">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard / Views Container -->
+      <main class="main-content">
+        
+        <!-- PAGE 1: LANDING PAGE -->
+        <section class="page-view active" id="landing-view">
+          <div class="landing-hero">
+            <div class="hero-badge">
+              ⚡ AI-Powered Fitness Engine v2.0
+            </div>
+            <h1 class="hero-title">Your Personalized <span class="gradient-text">Fitness Future</span> Begins Now.</h1>
+            <p class="hero-subtitle">PulseFit AI designs daily workout plans, crafts custom meal goals, tracks performance metrics, and pairs you with an expert AI coach.</p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary" onclick="enterAppMode(); navigateTo('dashboard');">Enter Premium Dashboard</button>
+              <a class="btn btn-secondary" data-target="pricing">View Pricing Plans</a>
+            </div>
+            <div class="hero-mockup">
+              <img src="assets/landing_hero.png" alt="PulseFit App Interface Dashboard Mockup"/>
+            </div>
+          </div>
+
+          <!-- Features Section -->
+          <div class="landing-section">
+            <div class="section-header">
+              <h2>Features Designed to <span class="gradient-text">WOW</span></h2>
+              <p>Everything you need to lose weight, gain athletic power, and build long-term wellness.</p>
+            </div>
+            <div class="features-grid">
+              <div class="glass-panel feature-card">
+                <div class="feature-icon-wrapper">🏋️</div>
+                <h3>AI Workout Planner</h3>
+                <p>Instantly generate target muscle routines based on available equipment, time constraints, and fitness level.</p>
+              </div>
+              <div class="glass-panel feature-card">
+                <div class="feature-icon-wrapper">🍏</div>
+                <h3>Nutrition Tracker</h3>
+                <p>Log breakfast, lunch, and snack macros. Circular charts track calories consumed against your dynamic targets.</p>
+              </div>
+              <div class="glass-panel feature-card">
+                <div class="feature-icon-wrapper">📈</div>
+                <h3>Progress Analytics</h3>
+                <p>Track body weight trends and weekly performance over time using responsive, interactive SVG curves.</p>
+              </div>
+              <div class="glass-panel feature-card">
+                <div class="feature-icon-wrapper">🤖</div>
+                <h3>AI Fitness Coach</h3>
+                <p>Chat directly with Coach Pulse, an intelligent fitness guide trained in sports science and nutrition recipe prep.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- How It Works Section -->
+          <div class="landing-section">
+            <div class="section-header">
+              <h2>How PulseFit AI Works</h2>
+              <p>Achieve your goals through simple, scientific, structured steps.</p>
+            </div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-badge">1</div>
+                <div class="glass-panel timeline-content">
+                  <h4 style="font-family:var(--font-title); margin-bottom:8px;">Set Goals & Profile</h4>
+                  <p style="color:var(--text-secondary); font-size:0.9rem;">Input height, weight, target fitness objectives, and exercise frequencies inside your profile.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-badge">2</div>
+                <div class="glass-panel timeline-content">
+                  <h4 style="font-family:var(--font-title); margin-bottom:8px;">Generate Workout Plan</h4>
+                  <p style="color:var(--text-secondary); font-size:0.9rem;">AI Coach structures sets, reps, and durations. Press play to launch the interactive training timers.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-badge">3</div>
+                <div class="glass-panel timeline-content">
+                  <h4 style="font-family:var(--font-title); margin-bottom:8px;">Track Nutrition Logs</h4>
+                  <p style="color:var(--text-secondary); font-size:0.9rem;">Log foods to verify protein and carbs quotas. Visualize fluid progress through the animated water tracker.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-badge">4</div>
+                <div class="glass-panel timeline-content">
+                  <h4 style="font-family:var(--font-title); margin-bottom:8px;">Unlock Badges & Analyze</h4>
+                  <p style="color:var(--text-secondary); font-size:0.9rem;">Review performance charts weekly. Keep your streak burning to collect premium achievement badges!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Success Stories Section -->
+          <div class="landing-section">
+            <div class="section-header">
+              <h2>Real Results. Real People.</h2>
+              <p>Join thousands of athletes transforming their health with Coach Pulse.</p>
+            </div>
+            <div class="testimonials-grid">
+              <div class="glass-panel testimonial-card">
+                <p class="testimonial-quote">"The AI workout generator completely changed my gym routine. Having exact weight and sets structured for my equipment is a game changer."</p>
+                <div class="testimonial-user">
+                  <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Sarah"/>
+                  <div>
+                    <h4 class="testimonial-name">Sarah Jenkins</h4>
+                    <span class="testimonial-stats">Lost 12 kg • 60-Day Streak</span>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-panel testimonial-card">
+                <p class="testimonial-quote">"The glassmorphic design and dark mode interface are stunning. The meal tracker is extremely easy to use, and Coach Pulse recipes are top tier!"</p>
+                <div class="testimonial-user">
+                  <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Marcus"/>
+                  <div>
+                    <h4 class="testimonial-name">Marcus Sterling</h4>
+                    <span class="testimonial-stats">Gained 6 kg Muscle • 45-Day Streak</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- App Download CTA -->
+          <div class="landing-section download-section">
+            <h2 style="font-size:2.5rem; margin-bottom:16px;">PulseFit AI in Your Pocket</h2>
+            <p style="color:var(--text-secondary); max-width:600px; margin:0 auto;">Download our mobile companion apps for real-time gym tracking, widget integrations, and Apple Health synchronization.</p>
+            <div class="download-badges">
+              <a href="#" class="download-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.2.67-2.92 1.49-.62.71-1.16 1.85-1.01 2.96 1.09.08 2.21-.55 2.94-1.39z"/></svg>
+                <div class="download-btn-text">
+                  <span>Download on the</span>
+                  <strong>App Store</strong>
+                </div>
+              </a>
+              <a href="#" class="download-btn">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.25c-.28 0-.5.22-.5.5v16.5c0 .28.22.5.5.5h.5l9.5-8.75L6 3.25H5zm1.5.87L14.75 12 6.5 19.88V4.12zm9.13 7.03 3.5 2.87c.28.23.67.03.67-.34v-3.36c0-.37-.39-.57-.67-.34l-3.5 2.87c-.16.14-.16.38 0 .5z"/></svg>
+                <div class="download-btn-text">
+                  <span>Get it on</span>
+                  <strong>Google Play</strong>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form Section -->
+          <div class="landing-section">
+            <div class="glass-panel contact-form-panel">
+              <h3 style="font-family:var(--font-title); font-size:1.8rem; margin-bottom:8px; text-align:center;">Have Questions?</h3>
+              <p style="color:var(--text-secondary); text-align:center; margin-bottom:32px;">Drop us a message, and Coach Pulse will get back to you.</p>
+              
+              <form id="landing-contact-form">
+                <div class="form-group">
+                  <label for="contact-name">Name</label>
+                  <input type="text" id="contact-name" class="form-control" placeholder="Alex Carter" required>
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Email Address</label>
+                  <input type="email" id="contact-email" class="form-control" placeholder="alex@gmail.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="contact-message">Message</label>
+                  <textarea id="contact-message" class="form-control" placeholder="Hey! I wanted to check if PulseFit supports Garmin syncing..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: APP DASHBOARD -->
+        <section class="page-view" id="dashboard-view">
+          <div style="margin-bottom: 32px;">
+            <h2 style="font-size: 2.2rem; font-family: var(--font-title);">Welcome back, <span class="gradient-text">Alex</span>!</h2>
+            <p style="color: var(--text-secondary);">Here is your fitness and nutrition index for today.</p>
+          </div>
+
+          <!-- Dashboard Core Stats Grid -->
+          <div class="dashboard-grid">
+            <div class="glass-panel stat-card">
+              <div class="stat-icon pink">🔥</div>
+              <div class="stat-info">
+                <p>Energy Burned</p>
+                <h3 id="dash-calories-burned">470 kcal</h3>
+              </div>
+            </div>
+            <div class="glass-panel stat-card">
+              <div class="stat-icon cyan">💧</div>
+              <div class="stat-info">
+                <p>Hydration Today</p>
+                <h3 id="dash-water-intake">3/8 Cups</h3>
+              </div>
+            </div>
+            <div class="glass-panel stat-card">
+              <div class="stat-icon green">⚡</div>
+              <div class="stat-info">
+                <p>Current Streak</p>
+                <h3 id="dash-streak-count">5 Days</h3>
+              </div>
+            </div>
+            <div class="glass-panel stat-card">
+              <div class="stat-icon pink">🏋️</div>
+              <div class="stat-info">
+                <p>Workout Goal</p>
+                <h3 style="font-size:1.15rem; margin-top:8px;">Build Muscle</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Today's Workout Quick Card -->
+          <div class="glass-panel workout-quick-card" id="dash-workout-preview">
+            <!-- Dynamic Content -->
+          </div>
+
+          <!-- Dashboard Charts Row -->
+          <div class="dashboard-charts-layout">
+            <!-- SVG Activity Line Chart -->
+            <div class="glass-panel chart-card">
+              <div class="chart-header">
+                <div>
+                  <h4 style="font-family: var(--font-title); font-size:1.15rem;">Weekly Energy Burn</h4>
+                  <p style="color: var(--text-secondary); font-size: 0.8rem;">Daily active exercise minutes</p>
+                </div>
+                <span style="font-size:0.8rem; font-weight:bold; color:var(--color-primary);">+15% vs Last Week</span>
+              </div>
+              <div class="chart-body" id="dash-activity-chart">
+                <!-- SVG dynamically injected -->
+              </div>
+            </div>
+
+            <!-- Water Intake quick visual tracker -->
+            <div class="glass-panel water-quick-tracker">
+              <h4 style="font-family: var(--font-title); font-size: 1.15rem;">Water Intake</h4>
+              <p style="color: var(--text-secondary); font-size: 0.8rem; text-align:center;">Target: 8 cups (2000 ml)</p>
+              
+              <div class="water-visualizer">
+                <div class="water-fill" id="water-fill-level">
+                  <div class="water-wave"></div>
+                </div>
+              </div>
+              
+              <p id="water-intake-percentage" style="font-weight: 600; font-size:0.9rem; margin-bottom:12px;">37% of Goal</p>
+              
+              <div class="water-buttons">
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" id="btn-remove-water">- Cup</button>
+                <button class="btn btn-primary btn-cyan" style="padding: 6px 12px; font-size: 0.8rem;" id="btn-add-water">+ Cup</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: WORKOUT PLANNER -->
+        <section class="page-view" id="planner-view">
+          <div style="margin-bottom: 32px;">
+            <h2 style="font-size: 2.2rem; font-family: var(--font-title);">AI Workout <span class="gradient-text">Planner</span></h2>
+            <p style="color: var(--text-secondary);">Structure a weekly program tailored to your environment and gym goals.</p>
+          </div>
+
+          <div class="planner-setup-grid">
+            <!-- Configuration Generator Card -->
+            <div class="glass-panel generator-panel">
+              <h3 style="font-family: var(--font-title); font-size: 1.25rem;">Program Options</h3>
+              <form id="workout-generator-form">
+                <div class="form-group">
+                  <label for="planner-goal">Primary Goal</label>
+                  <select id="planner-goal" class="form-control" style="background:#18181b">
+                    <option value="gain-muscle" selected>Build Muscle / Power</option>
+                    <option value="lose-weight">Weight Loss / Cardio</option>
+                    <option value="stay-healthy">Stay Fit & Flexible</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="planner-equipment">Available Equipment</label>
+                  <select id="planner-equipment" class="form-control" style="background:#18181b">
+                    <option value="gym" selected>Full Gym / Barbells</option>
+                    <option value="home">Home Gym (Dumbbells/Bands)</option>
+                    <option value="none">Bodyweight Only</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="planner-frequency">Frequency (Days / Week)</label>
+                  <select id="planner-frequency" class="form-control" style="background:#18181b">
+                    <option value="2">2 Days / Week</option>
+                    <option value="3">3 Days / Week</option>
+                    <option value="4" selected>4 Days / Week</option>
+                    <option value="5">5 Days / Week</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Re-Generate Plan</button>
+              </form>
+            </div>
+
+            <!-- Dynamic Results Card -->
+            <div class="glass-panel generator-results-panel" id="generator-results-section">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: NUTRITION TRACKER -->
+        <section class="page-view" id="nutrition-view">
+          <div style="margin-bottom: 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+              <h2 style="font-size: 2.2rem; font-family: var(--font-title);">Nutrition & <span class="gradient-text">Calorie Tracker</span></h2>
+              <p style="color: var(--text-secondary);">Manage macronutrients and fluid intake levels dynamically.</p>
+            </div>
+            <button class="btn btn-primary" id="btn-add-food">＋ Log Food Item</button>
+          </div>
+
+          <div class="nutrition-grid">
+            <!-- Calorie Tracker circular Progress Panel -->
+            <div class="glass-panel calorie-summary-card">
+              <div class="calorie-radial-container">
+                <svg class="calorie-radial-svg" width="160" height="160">
+                  <circle class="calorie-radial-bg" cx="80" cy="80" r="70" />
+                  <circle class="calorie-radial-progress" id="radial-circle-fill" cx="80" cy="80" r="70" />
+                </svg>
+                <div class="calorie-radial-text">
+                  <span class="calorie-radial-value" id="radial-val">1785</span>
+                  <span class="calorie-radial-label">kcal eaten</span>
+                </div>
+              </div>
+
+              <div class="macro-bars">
+                <div>
+                  <h4 style="font-family: var(--font-title); font-size:1.1rem; margin-bottom:12px;">Macros Balance</h4>
+                </div>
+                <!-- Carbs -->
+                <div class="macro-bar-container">
+                  <h5><span>🌾 Carbs</span> <span id="macro-val-carbs" style="color:var(--text-secondary)">197g / 350g</span></h5>
+                  <div class="macro-track">
+                    <div class="macro-fill carbs" id="macro-bar-carbs"></div>
+                  </div>
+                </div>
+                <!-- Protein -->
+                <div class="macro-bar-container">
+                  <h5><span>🍗 Protein</span> <span id="macro-val-protein" style="color:var(--text-secondary)">134g / 180g</span></h5>
+                  <div class="macro-track">
+                    <div class="macro-fill protein" id="macro-bar-protein"></div>
+                  </div>
+                </div>
+                <!-- Fats -->
+                <div class="macro-bar-container">
+                  <h5><span>🥑 Fats</span> <span id="macro-val-fats" style="color:var(--text-secondary)">53g / 80g</span></h5>
+                  <div class="macro-track">
+                    <div class="macro-fill fats" id="macro-bar-fats"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BMI Calculator widget panel -->
+            <div class="glass-panel bmi-calculator-card">
+              <h3 style="font-family: var(--font-title); font-size: 1.25rem; margin-bottom:16px;">Live BMI Calculator</h3>
+              
+              <div class="bmi-inputs">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="bmi-weight">Weight (kg)</label>
+                  <input type="number" id="bmi-weight" class="form-control" style="background:#18181b">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label for="bmi-height">Height (cm)</label>
+                  <input type="number" id="bmi-height" class="form-control" style="background:#18181b">
+                </div>
+              </div>
+              
+              <div class="bmi-result-display">
+                <div>
+                  <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-secondary); font-weight:600;">BMI Score</span>
+                  <div class="bmi-score-big" id="bmi-score">24.1</div>
+                </div>
+                <div style="text-align:right;">
+                  <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-secondary); font-weight:600;">Classification</span>
+                  <div id="bmi-status" style="font-family:var(--font-title); font-size:1.3rem; font-weight:bold; color:var(--color-success);">Normal Range</div>
+                </div>
+              </div>
+
+              <div class="bmi-scale-bar">
+                <div class="bmi-indicator" id="bmi-indicator-pt" style="left: 45%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted);">
+                <span>18.5 Underweight</span>
+                <span>25.0 Overweight</span>
+                <span>30.0 Obese</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logged Meals Row Details -->
+          <div class="glass-panel food-log-panel">
+            <div class="food-log-header">
+              <h3 style="font-family: var(--font-title); font-size:1.25rem;">Daily Food Log</h3>
+              <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                Goal: <strong id="nutri-cal-consumed" style="color:var(--color-primary);">0 kcal</strong> consumed • <strong id="nutri-cal-remaining" style="color:var(--color-secondary);">0 kcal</strong> remaining
+              </div>
+            </div>
+
+            <div class="meal-sections">
+              <!-- Breakfast -->
+              <div class="glass-panel meal-card">
+                <div class="meal-info">
+                  <h4>🍳 Breakfast</h4>
+                  <div class="meal-items" id="food-log-items-breakfast"></div>
+                </div>
+              </div>
+              <!-- Lunch -->
+              <div class="glass-panel meal-card">
+                <div class="meal-info">
+                  <h4>🥗 Lunch</h4>
+                  <div class="meal-items" id="food-log-items-lunch"></div>
+                </div>
+              </div>
+              <!-- Dinner -->
+              <div class="glass-panel meal-card">
+                <div class="meal-info">
+                  <h4>🥩 Dinner</h4>
+                  <div class="meal-items" id="food-log-items-dinner"></div>
+                </div>
+              </div>
+              <!-- Snacks -->
+              <div class="glass-panel meal-card">
+                <div class="meal-info">
+                  <h4>🍇 Snacks</h4>
+                  <div class="meal-items" id="food-log-items-snacks"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: PROGRESS ANALYTICS -->
+        <section class="page-view" id="analytics-view">
+          <div style="margin-bottom: 32px;">
+            <h2 style="font-size: 2.2rem; font-family: var(--font-title);">Progress & <span class="gradient-text">Analytics</span></h2>
+            <p style="color: var(--text-secondary);">Unlock insights on weight trends and exercise completions.</p>
+          </div>
+
+          <div class="analytics-grid">
+            <!-- Weight Trend Chart -->
+            <div class="glass-panel chart-card" style="height:320px;">
+              <h4 style="font-family: var(--font-title); font-size:1.15rem; margin-bottom:12px;">Weight Trend (5 Weeks)</h4>
+              <div class="chart-body" id="analytics-weight-chart">
+                <!-- SVG dynamically injected -->
+              </div>
+            </div>
+
+            <!-- Calorie Comparison Chart -->
+            <div class="glass-panel chart-card" style="height:320px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                <h4 style="font-family: var(--font-title); font-size:1.15rem;">Calorie Intake Target vs Actual</h4>
+                <div style="display:flex; gap:12px; font-size:0.75rem;">
+                  <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px; height:10px; background:rgba(255,255,255,0.08); border-radius:2px;"></span> Target</span>
+                  <span style="display:flex; align-items:center; gap:4px;"><span style="width:10px; height:10px; background:var(--color-primary); border-radius:2px;"></span> Consumed</span>
+                </div>
+              </div>
+              <div class="chart-body" id="analytics-calorie-chart">
+                <!-- SVG dynamically injected -->
+              </div>
+            </div>
+          </div>
+
+          <div class="planner-setup-grid" style="grid-template-columns: 1.2fr 1fr;">
+            <!-- Before/After transformation comparison slider -->
+            <div class="glass-panel photo-gallery-panel">
+              <h3 style="font-family: var(--font-title); font-size: 1.25rem;">Before & After Visualizer</h3>
+              <p style="color:var(--text-secondary); font-size:0.8rem; margin-top:4px;">Drag the slider to compare your transformation progress.</p>
+              
+              <div class="comparison-slider-wrapper" id="comp-slider">
+                <div class="comparison-slider-image" id="comp-image-before"></div>
+                <div class="comparison-slider-image" id="comp-image-after"></div>
+                <div class="slider-handle" id="comp-handle"></div>
+                <span class="comparison-label before">Before (Day 1)</span>
+                <span class="comparison-label after">After (Day 60)</span>
+              </div>
+            </div>
+
+            <!-- Weekly performance Report card -->
+            <div class="glass-panel performance-report-card">
+              <h3 style="font-family: var(--font-title); font-size:1.25rem; margin-bottom:16px;">Weekly Coach Insights</h3>
+              
+              <div class="report-item">
+                <div class="report-icon success">💪</div>
+                <div class="report-text">
+                  <h4>Workouts Increased</h4>
+                  <p>You trained 12% longer than your previous week average.</p>
+                </div>
+              </div>
+              <div class="report-item">
+                <div class="report-icon warning">⚖️</div>
+                <div class="report-text">
+                  <h4>Steady Muscle Progression</h4>
+                  <p>Weight trends stabilized at 78.0 kg. Optimal lean growth phase.</p>
+                </div>
+              </div>
+              <div class="report-item">
+                <div class="report-icon info">💧</div>
+                <div class="report-text">
+                  <h4>Hydration Target Lock</h4>
+                  <p>Hit water targets 6 out of 7 days. Muscle recovery is peak.</p>
+                </div>
+              </div>
+
+              <div style="border-top:1px solid var(--border-glass); padding-top:16px; margin-top:20px; font-size:0.8rem; color:var(--text-secondary);">
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Avg Daily Calories:</span> <strong id="report-avg-calories">2,600 kcal</strong></div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>Active Minutes:</span> <strong id="report-workouts">4.5 hrs</strong></div>
+                <div style="display:flex; justify-content:space-between;"><span>Daily Water Avg:</span> <strong id="report-water">6.2 cups</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 6: AI FITNESS COACH CHAT -->
+        <section class="page-view" id="chat-view">
+          <div class="chat-page-layout">
+            <!-- Active Messaging window -->
+            <div class="glass-panel chat-panel">
+              <div class="chat-messages-container" id="chat-messages-view">
+                <!-- Chat Bubbles dynamically injected -->
+              </div>
+              
+              <!-- Quick prompts Chips -->
+              <div class="chat-suggestions">
+                <div class="chat-suggestion-chip">💡 Suggest 10-min HIIT routine</div>
+                <div class="chat-suggestion-chip">🥗 Give me a high-protein recipe</div>
+                <div class="chat-suggestion-chip">🏋️ How do I fix squat form?</div>
+                <div class="chat-suggestion-chip">🔥 Check my streak & badges</div>
+              </div>
+
+              <!-- Message input form area -->
+              <div class="chat-input-area">
+                <input type="text" id="chat-msg-input" class="form-control" style="background:#18181b;" placeholder="Ask Coach Pulse about form, recipes, or routines...">
+                <button class="btn btn-primary" id="btn-chat-send">Send</button>
+              </div>
+            </div>
+
+            <!-- Coach Info Profile Card -->
+            <div class="glass-panel coach-info-panel">
+              <img class="coach-info-avatar" src="assets/coach_avatar.png" alt="Coach Avatar"/>
+              <h3 style="font-family: var(--font-title); font-size:1.2rem;">Coach Pulse</h3>
+              <p style="color:var(--color-primary); font-size:0.75rem; font-weight:bold; text-transform:uppercase; letter-spacing:0.5px; margin-top:4px;">AI Fitness Expert</p>
+              
+              <div style="margin-top:24px; text-align:left; font-size:0.85rem; width:100%; display:flex; flex-direction:column; gap:12px;">
+                <div style="border-bottom:1px solid var(--border-glass); padding-bottom:8px;">
+                  <strong style="display:block; color:var(--text-secondary); font-size:0.75rem;">SPECIALIZATION</strong>
+                  <span>Muscle Hypertrophy, High-Protein Prep, Form Audits</span>
+                </div>
+                <div style="border-bottom:1px solid var(--border-glass); padding-bottom:8px;">
+                  <strong style="display:block; color:var(--text-secondary); font-size:0.75rem;">COACHING PERSISTANCE</strong>
+                  <span>Motivating, supportive, high energy</span>
+                </div>
+                <div>
+                  <strong style="display:block; color:var(--text-secondary); font-size:0.75rem;">SYNC INTELLIGENCE</strong>
+                  <span>Linked with active profile targets & calories logged</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 7: PRICING PAGE -->
+        <section class="page-view" id="pricing-view">
+          <div class="section-header">
+            <h2>Unlock Your Full <span class="gradient-text">Potential</span></h2>
+            <p>Select the subscription plan that aligns with your active goals.</p>
+          </div>
+
+          <div class="pricing-toggle">
+            <label id="bill-monthly-lbl" style="color:var(--text-primary);">Monthly Billing</label>
+            <label class="switch">
+              <input type="checkbox" id="pricing-billing-switch">
+              <span class="slider"></span>
+            </label>
+            <label id="bill-annual-lbl" style="color:var(--text-secondary);">Annual Save 30%</label>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="glass-panel pricing-card">
+              <div class="pricing-tier">Starter Free</div>
+              <div class="pricing-price">$0<span>/mo</span></div>
+              <ul class="pricing-features">
+                <li>🎨 Neon Glassmorphism UI</li>
+                <li>🏋️ Standard Routine Generation</li>
+                <li>🍏 Basic Water Intake Tracker</li>
+                <li>❌ No AI Coach Messaging</li>
+              </ul>
+              <button class="btn btn-secondary" style="margin-top:auto;" onclick="enterAppMode(); navigateTo('dashboard');">Current Plan</button>
+            </div>
+            
+            <!-- Pro Plan (Most Popular) -->
+            <div class="glass-panel pricing-card popular">
+              <div class="popular-badge">MOST POPULAR</div>
+              <div class="pricing-tier">Pulse Pro</div>
+              <div class="pricing-price" id="price-pro">$15<span>/mo</span></div>
+              <ul class="pricing-features">
+                <li>✨ Unlimited AI Routines</li>
+                <li>🍗 Macro Nutrition Dashboards</li>
+                <li>🤖 Direct AI Coach Messaging</li>
+                <li>🏆 Achievement Badge Unlocks</li>
+                <li>📈 Weight Trend SVG Charts</li>
+              </ul>
+              <button class="btn btn-primary" style="margin-top:auto;" onclick="enterAppMode(); navigateTo('dashboard');">Upgrade to Pro</button>
+            </div>
+
+            <!-- Elite Plan -->
+            <div class="glass-panel pricing-card">
+              <div class="pricing-tier">Pulse Elite</div>
+              <div class="pricing-price" id="price-elite">$29<span>/mo</span></div>
+              <ul class="pricing-features">
+                <li>🔥 Pro Features Included</li>
+                <li>🧑‍🔬 Form video analysis support</li>
+                <li>🍲 Bi-Weekly dietitian reviews</li>
+                <li>⚡ Priority Coach reply times</li>
+                <li>📊 Apple Health integration</li>
+              </ul>
+              <button class="btn btn-primary btn-cyan" style="margin-top:auto;" onclick="enterAppMode(); navigateTo('dashboard');">Go Elite</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 8: USER PROFILE -->
+        <section class="page-view" id="profile-view">
+          <div style="margin-bottom: 32px;">
+            <h2 style="font-size: 2.2rem; font-family: var(--font-title);">User <span class="gradient-text">Profile & Goals</span></h2>
+            <p style="color: var(--text-secondary);">Manage metrics, goals, and check unlocked accomplishments.</p>
+          </div>
+
+          <div class="profile-grid">
+            <!-- Profile Info Display Card -->
+            <div class="glass-panel profile-card">
+              <img class="profile-card-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120" alt="Avatar"/>
+              <h3 id="profile-display-name">Alex Rivera</h3>
+              <p id="profile-display-joined" style="color:var(--text-secondary); font-size:0.8rem; margin-top:4px;">Member since May 2026</p>
+              
+              <div class="profile-card-stats">
+                <div class="profile-card-stat">
+                  <h4 id="profile-weight-stat">78 kg</h4>
+                  <p>Weight</p>
+                </div>
+                <div class="profile-card-stat">
+                  <h4 id="profile-height-stat">180 cm</h4>
+                  <p>Height</p>
+                </div>
+                <div class="profile-card-stat">
+                  <h4 id="profile-water-stat">750 ml</h4>
+                  <p>Water Today</p>
+                </div>
+              </div>
+
+              <div style="text-align:left; width:100%; font-size:0.8rem; display:flex; flex-direction:column; gap:8px;">
+                <div>💼 Membership Tier: <strong style="color:var(--color-primary)">Pro Tier</strong></div>
+                <div>📱 Mobile Sync: <strong style="color:var(--color-success)">Connected</strong></div>
+                <div>🔄 Data Refresh: <strong>Every 15s</strong></div>
+              </div>
+            </div>
+
+            <!-- Profile Configuration Panel -->
+            <div class="glass-panel profile-settings-panel">
+              <h3 style="font-family: var(--font-title); font-size:1.25rem; border-bottom:1px solid var(--border-glass); padding-bottom:8px; margin-bottom:20px;">Fitness Configuration</h3>
+              
+              <form id="profile-settings-form">
+                <div class="form-group">
+                  <label for="profile-name-input">Full Name</label>
+                  <input type="text" id="profile-name-input" class="form-control" style="background:#18181b;" required>
+                </div>
+
+                <div class="bmi-inputs">
+                  <div class="form-group">
+                    <label for="profile-weight-input">Weight (kg)</label>
+                    <input type="number" id="profile-weight-input" class="form-control" style="background:#18181b;" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-height-input">Height (cm)</label>
+                    <input type="number" id="profile-height-input" class="form-control" style="background:#18181b;" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="profile-goal-select">Training Goal</label>
+                  <select id="profile-goal-select" class="form-control" style="background:#18181b;">
+                    <option value="gain-muscle">Build Muscle / Power</option>
+                    <option value="lose-weight">Lose Weight / Shred</option>
+                    <option value="stay-healthy">General Health / Wellness</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top:8px;">Save Settings</button>
+              </form>
+
+              <!-- Accomplishments badges showcase -->
+              <div class="badges-showcase">
+                <h4 style="font-family:var(--font-title); font-size:1.15rem;">Achievements Badges</h4>
+                <div class="badges-grid" id="profile-badges-grid">
+                  <!-- Dynamically populated -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Mobile Navigation Tab Bar (Visible on mobile/tablet) -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" style="display: none;">
+      <a class="mobile-nav-item active" data-target="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        <span>Dash</span>
+      </a>
+      <a class="mobile-nav-item" data-target="planner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Plan</span>
+      </a>
+      <a class="mobile-nav-item" data-target="nutrition">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>Eats</span>
+      </a>
+      <a class="mobile-nav-item" data-target="analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>Stats</span>
+      </a>
+      <a class="mobile-nav-item" data-target="chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Coach</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- INTERACTIVE OVERLAY MODALS -->
+  
+  <!-- Food Logging Modal Overlay -->
+  <div class="modal-overlay" id="food-modal">
+    <div class="glass-panel workout-player-modal" style="text-align: left; max-width: 500px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-glass); padding-bottom:12px; margin-bottom:20px;">
+        <h3 style="font-family:var(--font-title); font-size:1.4rem;">＋ Log Food Item</h3>
+        <button style="background:none; border:none; color:var(--text-secondary); cursor:pointer; font-size:1.5rem;" id="btn-close-food-modal">×</button>
+      </div>
+
+      <div class="form-group">
+        <label for="food-meal-select">Meal Period</label>
+        <select id="food-meal-select" class="form-control" style="background:#18181b;">
+          <option value="breakfast">Breakfast</option>
+          <option value="lunch" selected>Lunch</option>
+          <option value="dinner">Dinner</option>
+          <option value="snacks">Snacks</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="food-name-input">Food Item Name</label>
+        <input type="text" id="food-name-input" class="form-control" style="background:#18181b;" placeholder="Grilled Turkey Breast">
+      </div>
+
+      <div class="bmi-inputs">
+        <div class="form-group">
+          <label for="food-cal-input">Calories (kcal)</label>
+          <input type="number" id="food-cal-input" class="form-control" style="background:#18181b;" placeholder="350">
+        </div>
+        <div class="form-group">
+          <label for="food-carbs-input">Carbs (g)</label>
+          <input type="number" id="food-carbs-input" class="form-control" style="background:#18181b;" placeholder="40">
+        </div>
+      </div>
+
+      <div class="bmi-inputs">
+        <div class="form-group">
+          <label for="food-protein-input">Protein (g)</label>
+          <input type="number" id="food-protein-input" class="form-control" style="background:#18181b;" placeholder="35">
+        </div>
+        <div class="form-group">
+          <label for="food-fats-input">Fats (g)</label>
+          <input type="number" id="food-fats-input" class="form-control" style="background:#18181b;" placeholder="8">
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; margin-top:8px;" id="btn-submit-food">Log Food Entry</button>
+    </div>
+  </div>
+
+  <!-- Interactive Workout Timer Player Overlay -->
+  <div class="modal-overlay" id="workout-player-modal">
+    <div class="glass-panel workout-player-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-glass); padding-bottom:12px; margin-bottom:20px;">
+        <h4 style="font-family:var(--font-title); font-size:1.15rem; color:var(--text-secondary);">Active Session</h4>
+        <button style="background:none; border:none; color:var(--text-secondary); cursor:pointer; font-size:1.5rem;" id="btn-close-player">×</button>
+      </div>
+
+      <h2 style="font-size:2rem; font-family:var(--font-title); margin-bottom:8px;" id="player-exercise-name">Barbell Bench Press</h2>
+      <p id="player-exercise-sets" style="color:var(--color-primary); font-weight:600; font-size:0.95rem; margin-bottom:16px;">Set 1 of 4 • Target: 4 sets x 10 reps</p>
+      
+      <p id="player-exercise-desc" style="color:var(--text-secondary); font-size:0.9rem; max-width:450px; margin:0 auto;">Keep shoulder blades retracted. Lower barbell to mid-chest.</p>
+
+      <div class="player-timer-container">
+        <div class="player-timer-progress" id="player-progress"></div>
+        <div class="player-timer-time" id="player-time">0:45</div>
+        <div class="player-timer-label">REST TIMER</div>
+      </div>
+
+      <div style="display:flex; gap:16px; justify-content:center;">
+        <button class="btn btn-secondary" style="padding:12px 24px;" id="btn-player-toggle">▶ Play</button>
+        <button class="btn btn-primary" style="padding:12px 24px;" id="btn-player-skip">Skip / Next Exercise</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
